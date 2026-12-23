@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-risk-management"
+version = "0.1.0"
+description = "Synthetic risk control with tabular reinforcement learning"
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.optional-dependencies]
+ppo = ["gymnasium>=0.29", "numpy>=1.24", "stable-baselines3>=2.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
