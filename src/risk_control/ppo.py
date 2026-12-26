@@ -1,14 +1,15 @@
 """Gymnasium adapter and optional PPO training for the synthetic environment."""
 
+import random
+
 import gymnasium as gym
 from gymnasium import spaces
-import numpy as np
 
 from .simulation import transition
-import random
 
 
 class RiskEnv(gym.Env):
+    """Expose the two-regime simulator with a fixed episode time limit."""
     def __init__(self, steps=100):
         if steps < 1:
             raise ValueError("steps must be positive")
@@ -34,6 +35,7 @@ class RiskEnv(gym.Env):
             raise ValueError("invalid action")
         self.state, reward = transition(self.rng, self.state, int(action))
         self.count += 1
+        # The time limit cuts off the rollout; there is no terminal state.
         return self.state, reward, False, self.count >= self.steps, {}
 
 

@@ -1,12 +1,19 @@
 import unittest
-from risk_control.ppo import RiskEnv, train_ppo
+from importlib.util import find_spec
+
+HAS_PPO = all(find_spec(name) is not None for name in ("gymnasium", "stable_baselines3"))
+if HAS_PPO:
+    from risk_control.ppo import RiskEnv, train_ppo
 
 
+@unittest.skipUnless(HAS_PPO, 'install the "ppo" extra')
 class PPOTest(unittest.TestCase):
     def test_seed_and_truncation(self):
         a, b = RiskEnv(steps=1), RiskEnv(steps=1)
         self.assertEqual(a.reset(seed=4), b.reset(seed=4))
-        self.assertEqual(a.step(0), b.step(0))
+        step = a.step(0)
+        self.assertEqual(step, b.step(0))
+        self.assertEqual(step[2:4], (False, True))
         with self.assertRaises(RuntimeError):
             a.step(0)
 
